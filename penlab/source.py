@@ -1,4 +1,5 @@
 """Fetch the published evaluator, both policies and the scene, with fixed hashes."""
+
 from hashlib import sha256
 from pathlib import Path
 from urllib.request import urlopen
@@ -21,7 +22,11 @@ def prepare(folder=CACHE):
         dest = folder / name
         if dest.exists() and sha256(dest.read_bytes()).hexdigest() == expected:
             continue
-        host = "media.githubusercontent.com/media" if name.endswith(".npz") else "raw.githubusercontent.com"
+        host = (
+            "media.githubusercontent.com/media"
+            if name.endswith(".npz")
+            else "raw.githubusercontent.com"
+        )
         print(f"Fetching {name} from {REPO}…", flush=True)
         with urlopen(f"https://{host}/{REPO}/{REV}/unitree/{name}", timeout=45) as r:
             data = r.read(5_000_000)

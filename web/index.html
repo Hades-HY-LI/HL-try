@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pen spinning · HL Try</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <svg aria-hidden="true" viewBox="0 0 32 32">
+            <path d="M4 22 13 5M10 27 21 5M18 27 28 8" /></svg
+          >HL Try
+        </div>
+        <span class="section">Robotics lab</span>
+        <div class="links">
+          <button id="help">How it works</button>
+          <a href="https://github.com/Hades-HY-LI/HL-try" target="_blank" rel="noopener"
+            >GitHub ↗</a
+          >
+        </div>
+      </nav>
+    </header>
+    <main>
+      <h1>Pen spinning</h1>
+      <p class="intro">
+        Catch a falling pen. Keep it off the floor for 60 seconds and make at least 10 effective
+        turns.
+      </p>
+      <div class="lab">
+        <section class="viewer" aria-label="Simulation replay">
+          <div class="stage">
+            <canvas aria-label="3D replay of the Dex5-S hand and pen"></canvas>
+            <div class="overlay">
+              <span class="tag"><i></i> MuJoCo simulation</span>
+              <button id="camera" title="Reset the 3D camera" disabled>Reset view</button>
+            </div>
+            <div class="caption"><span id="source"></span><span id="live"></span></div>
+            <div role="status" id="message">Loading the hand…</div>
+          </div>
+          <div class="controls">
+            <button id="play" aria-label="Play" disabled>▶</button>
+            <output id="time">0.00</output>
+            <input
+              id="seek"
+              aria-label="Time in seconds"
+              type="range"
+              min="0"
+              max="60"
+              step=".02"
+              value="0"
+              disabled
+            />
+            <span id="duration">60 s</span>
+            <select id="speed" aria-label="Playback speed">
+              <option value=".25">0.25×</option>
+              <option value=".5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+              <option value="8">8×</option>
+            </select>
+          </div>
+          <dl class="results" aria-live="polite">
+            <div>
+              <dt>Full trial</dt>
+              <dd id="outcome">—</dd>
+            </div>
+            <div>
+              <dt>Effective turns</dt>
+              <dd id="turns">—</dd>
+            </div>
+            <div>
+              <dt>First touch</dt>
+              <dd><button id="touch" disabled>—</button></dd>
+            </div>
+            <div>
+              <dt>Floor contact</dt>
+              <dd><button id="floor" disabled>—</button></dd>
+            </div>
+          </dl>
+        </section>
+        <form id="form">
+          <div class="head">
+            <h2>Drop settings</h2>
+            <button type="button" id="reset">Reset</button>
+          </div>
+          <label for="seed">Seed</label>
+          <div class="seed">
+            <input
+              type="number"
+              name="seed"
+              id="seed"
+              min="0"
+              max="4294967295"
+              required
+              value="845230"
+            />
+            <button type="button" id="new" title="Pick another random seed">Randomize</button>
+          </div>
+          <p>Keep this number to repeat the same drop.</p>
+          <fieldset>
+            <legend>Pen diameter</legend>
+            <div class="segments">
+              <label
+                ><input name="diameter_mm" type="radio" value="16" checked /><span
+                  >16 mm</span
+                ></label
+              >
+              <label
+                ><input name="diameter_mm" type="radio" value="17.6" /><span>17.6 mm</span></label
+              >
+            </div>
+          </fieldset>
+          <label for="policy">Policy (hand controller)</label>
+          <select id="policy" name="policy">
+            <option value="original">Original grip</option>
+            <option value="adjusted">Adjusted grip</option>
+            <option value="blind">Fixed start</option>
+            <option value="height">Height only</option>
+            <option value="mine">My policy</option>
+          </select>
+          <p id="policy-note"></p>
+          <details>
+            <summary>Physics settings</summary>
+            <label
+              >Drop height (cm)<input
+                name="height_cm"
+                type="number"
+                min="0"
+                max="65"
+                step="any"
+                value="0"
+                required
+            /></label>
+            <p>0 draws a random height. Set 35–65 to fix it.</p>
+            <label
+              >Pen mass (g)<input
+                name="mass_g"
+                type="number"
+                min="10"
+                max="100"
+                step="any"
+                value="35"
+                required
+            /></label>
+            <p>10–100 g. Heavier pens resist rotation more.</p>
+            <label
+              >Gravity (×)<input
+                name="gravity_scale"
+                type="number"
+                min="0.2"
+                max="2"
+                step="any"
+                value="1"
+                required
+            /></label>
+            <p>0.2–2. Earth is 1. Try 0.8 for a slower fall.</p>
+            <label
+              >Joint friction (×)<input
+                name="friction_scale"
+                type="number"
+                min="0"
+                max="2"
+                step="any"
+                value="1"
+                required
+            /></label>
+            <p>0–2. Resistance inside the finger joints. Default 1.</p>
+          </details>
+          <button type="submit" id="run" disabled>Run simulation <span>→</span></button>
+          <p role="alert" id="error"></p>
+        </form>
+      </div>
+      <section class="examples">
+        <h2>Try a different grip</h2>
+        <p>
+          Run the same 17.6 mm drop twice. Watch the first second, then skip to the end of the third
+          example.
+        </p>
+        <div>
+          <button data-seed="845268" data-policy="original">
+            <b>01</b><span>Original grip<small>Seed 845268</small></span
+            >↗
+          </button>
+          <button data-seed="845268" data-policy="adjusted">
+            <b>02</b><span>Adjusted grip<small>Seed 845268</small></span
+            >↗
+          </button>
+          <button data-seed="845298" data-policy="adjusted">
+            <b>03</b><span>Late slip<small>Seed 845298</small></span
+            >↗
+          </button>
+        </div>
+      </section>
+      <section id="history" hidden>
+        <h2>Recent drops</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Seed</th>
+                <th>Diameter</th>
+                <th>Policy</th>
+                <th>Turns</th>
+                <th>Outcome</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>
+        Dex5-S · 22 joints · 50 commands per second
+        <a
+          href="https://trinkle23897.github.io/beating-neural-nets/#en-appendix-unitree"
+          target="_blank"
+          rel="noopener"
+          >Read the original experiment ↗</a
+        >
+      </footer>
+    </main>
+    <dialog>
+      <form method="dialog">
+        <div class="head">
+          <h2>How it works</h2>
+          <button aria-label="Close help">Close</button>
+        </div>
+      </form>
+      <h3>One look, then eight poses</h3>
+      <p>
+        A policy is a program that chooses motor commands. The original grip gets one noisy camera
+        reading. It uses the pen’s height and direction to choose where to start in a repeating
+        sequence of eight hand poses. There is no neural controller.
+      </p>
+      <h3>Reading the replay</h3>
+      <p>
+        The simulator scores a full minute first. The numbers below the player show the final
+        result. Drag to orbit, scroll to zoom or click a contact time to inspect it. Replay speed
+        has no effect on physics.
+      </p>
+      <h3>Why effective turns?</h3>
+      <p>
+        Spinning back the other way cancels progress. A nearly vertical pen earns very little.
+        Touching the floor even once fails the trial, regardless of the turn count.
+      </p>
+      <h3>Change one thing</h3>
+      <p>
+        Keep the seed, change the policy, then run again. Use Reset to restore the settings loaded
+        at startup. To keep changes between sessions, edit settings.toml and restart the lab.
+      </p>
+      <p>
+        All results here come from local CPU simulation. The display shows the hand’s collision
+        shapes. Real hardware has not been tested.
+      </p>
+    </dialog>
+  </body>
+</html>

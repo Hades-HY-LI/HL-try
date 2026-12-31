@@ -32,9 +32,17 @@ SHA256 = {
     "env/lbg_halfcheetah.py": "b46cfd59a7cd0770229e98dd16e37db8fe2a3168dda97b4d83e7a1bfcae29fa5",
 }
 TASKS = (
-    "Ant-v5", "HalfCheetah-v5", "Hopper-v5", "Humanoid-v5", "HumanoidStandup-v5",
-    "InvertedDoublePendulum-v5", "InvertedPendulum-v5", "Pusher-v5", "Reacher-v5",
-    "Swimmer-v5", "Walker2d-v5",
+    "Ant-v5",
+    "HalfCheetah-v5",
+    "Hopper-v5",
+    "Humanoid-v5",
+    "HumanoidStandup-v5",
+    "InvertedDoublePendulum-v5",
+    "InvertedPendulum-v5",
+    "Pusher-v5",
+    "Reacher-v5",
+    "Swimmer-v5",
+    "Walker2d-v5",
 )
 
 
@@ -68,9 +76,7 @@ def compare_five():
     with tempfile.TemporaryDirectory() as tmp:
         for name in ("halfcheetah.py", "lbg_halfcheetah.py"):
             (Path(tmp) / name).write_bytes(source(f"env/{name}"))
-        subprocess.run(
-            [sys.executable, "-E", "-s", "-B", "halfcheetah.py"], cwd=tmp, check=True
-        )
+        subprocess.run([sys.executable, "-E", "-s", "-B", "halfcheetah.py"], cwd=tmp, check=True)
         target = OUT / "halfcheetah.csv"
         target.write_bytes((Path(tmp) / "runs/halfcheetah.csv").read_bytes())
         print(f"Saved {target}")

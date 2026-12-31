@@ -1,0 +1,48 @@
+{
+  "started": "2026-12-31T05:26:07.622637+00:00",
+  "commit": "f27281ee1e2e8869bd7c41f08f048b04e9aa1a78",
+  "dirty": false,
+  "article": "0a8b3111993b4d71584fcee4a73641dab42c0d54",
+  "sha256": {
+    "eval.py": "9130a1f182bdc7e12cc4635c536236ebbe925ad14209e1d6a874ff2af6d86205",
+    "365b.py": "03f54aafa3c4c2de609832a572a0e46242929403bbbad74af00d6ce09f8cab3b",
+    "365b-thick.py": "856e02999b8ace66e52a9cb970f21fcc03d5f7cbc7e811b0c8d4696e3ff6c19e",
+    "scene.npz": "04d32013c179d2f3272e0d4bb07e473465a25f9193ab30be94ae449903fd22cc"
+  },
+  "platform": "Darwin arm64",
+  "python": "3.12.16",
+  "numpy": "2.2.6",
+  "mujoco": "3.15.0",
+  "conditions": [
+    {
+      "seed": 845230,
+      "trials": 128,
+      "policy": "original",
+      "diameter_mm": 16,
+      "height_cm": 0,
+      "mass_g": 35,
+      "gravity_scale": 1,
+      "friction_scale": 1
+    },
+    {
+      "seed": 845230,
+      "trials": 128,
+      "policy": "original",
+      "diameter_mm": 17.6,
+      "height_cm": 0,
+      "mass_g": 35,
+      "gravity_scale": 1,
+      "friction_scale": 1
+    },
+    {
+      "seed": 845230,
+      "trials": 128,
+      "policy": "adjusted",
+      "diameter_mm": 17.6,
+      "height_cm": 0,
+      "mass_g": 35,
+      "gravity_scale": 1,
+      "friction_scale": 1
+    }
+  ]
+}

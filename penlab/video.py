@@ -1,4 +1,5 @@
 """Optional MP4 export from recorded MuJoCo poses, independent of the browser."""
+
 import json
 
 import mujoco as mj
@@ -14,12 +15,12 @@ def record(cfg, seconds):
         from PIL import Image, ImageDraw, ImageFont
     except ImportError as exc:
         raise SystemExit("Use ./lab video or uv run --extra video python lab.py video") from exc
-    trial = simulate(cfg)
     folder = output("video", [cfg])
+    trial = simulate(cfg, folder / "my_policy.py")
     (folder / "trial.json").write_text(json.dumps(trial.summary, indent=2) + "\n")
     m = trial.model
     # Only the replay uses these display colors. Physics has already finished.
-    for i in range(1, m.ngeom-1):
+    for i in range(1, m.ngeom - 1):
         pad = "silicone" in m.geom(i).name
         m.geom_rgba[i, :3] = [0.16, 0.23, 0.30] if pad else [0.81, 0.88, 0.94]
     m.geom_rgba[-1, :3] = [1, 0.27, 0.045]
@@ -35,8 +36,15 @@ def record(cfg, seconds):
     title = ImageFont.load_default(size=24)
     body = ImageFont.load_default(size=19)
     path = folder / "simulation.mp4"
-    stream = write_frames(str(path), (width, height), fps=25, codec="libx264",
-                          quality=8, pix_fmt_out="yuv420p", macro_block_size=1)
+    stream = write_frames(
+        str(path),
+        (width, height),
+        fps=25,
+        codec="libx264",
+        quality=8,
+        pix_fmt_out="yuv420p",
+        macro_block_size=1,
+    )
     with mj.Renderer(m, height=height, width=width) as renderer:
         stream.send(None)
         try:
@@ -51,12 +59,27 @@ def record(cfg, seconds):
                 draw = ImageDraw.Draw(frame)
                 draw.rectangle((0, 0, width, 64), fill="#0f1c27")
                 draw.text((25, 18), "PEN LAB    /    SIMULATION", font=title, fill="#ff8650")
-                draw.text((width-25, 21), f"Seed {cfg.seed}    /    {cfg.diameter_mm:g} mm    /    {cfg.policy}",
-                          anchor="ra", font=body, fill="white")
-                draw.rectangle((0, height-56, width, height), fill="#0f1c27")
-                draw.text((25, height-40), f"{i/HZ:05.2f} s    /    {trial.turns[i]:.2f} effective turns",
-                          font=body, fill="white")
-                draw.text((width-25, height-40), "MuJoCo    /    Dex5-S", anchor="ra", font=body, fill="#b4c6d3")
+                draw.text(
+                    (width - 25, 21),
+                    f"Seed {cfg.seed}    /    {cfg.diameter_mm:g} mm    /    {cfg.policy}",
+                    anchor="ra",
+                    font=body,
+                    fill="white",
+                )
+                draw.rectangle((0, height - 56, width, height), fill="#0f1c27")
+                draw.text(
+                    (25, height - 40),
+                    f"{i / HZ:05.2f} s    /    {trial.turns[i]:.2f} effective turns",
+                    font=body,
+                    fill="white",
+                )
+                draw.text(
+                    (width - 25, height - 40),
+                    "MuJoCo    /    Dex5-S",
+                    anchor="ra",
+                    font=body,
+                    fill="#b4c6d3",
+                )
                 stream.send(np.asarray(frame).tobytes())
         finally:
             stream.close()
