@@ -1,0 +1,12 @@
+# Change a value, save, then run ./lab run or restart ./lab.
+# These defaults match the CPU article example. ./lab reproduce ignores this file.
+
+seed = 845230          # First drop. Reuse the number to get the same starting conditions.
+trials = 1             # Consecutive drops for "run". The browser plays one at a time.
+policy = "original"    # original, adjusted (for thick pen), blind or height (lesson) or mine (my_policy.py).
+
+diameter_mm = 16.0     # Choose a published scene, 16.0 mm or 17.6 mm.
+height_cm = 0          # 0 draws a height from 35–65 cm. Pick 35–65 to lock it.
+mass_g = 35            # Pen mass in grams, 10–100. Its inertia scales with mass.
+gravity_scale = 1.0    # 1 = Earth's gravity. Try 0.8 for a slower fall. Range 0.2–2.
+friction_scale = 1.0   # Resistance inside the finger joints, not surface grip. Range 0–2.

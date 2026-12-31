@@ -1,0 +1,28 @@
+#!/bin/sh
+# The only installer here is uv. Python and packages stay inside this folder.
+set -eu
+cd "$(dirname "$0")"
+export UV_CACHE_DIR="$PWD/.cache/uv"
+export UV_PYTHON_INSTALL_DIR="$PWD/.cache/python"
+if [ -x .bootstrap/bin/uv ]; then
+    UV=.bootstrap/bin/uv
+elif command -v uv >/dev/null 2>&1; then
+    UV=uv
+elif command -v python3 >/dev/null 2>&1 && python3 -m pip --version >/dev/null 2>&1; then
+    python3 -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --target .bootstrap 'uv==0.14.0'
+    UV=.bootstrap/bin/uv
+else
+    echo 'Please install uv from https://docs.astral.sh/uv/getting-started/installation/ and run ./lab again.' >&2
+    exit 1
+fi
+if [ "${1:-}" = benchmarks ]; then
+    shift
+    exec "$UV" run --python 3.12 extras/mujoco/run.py "$@"
+fi
+if [ "${1:-}" = test ]; then
+    exec "$UV" run --frozen python -m unittest discover -s tests -v
+fi
+if [ "${1:-}" = video ]; then
+    exec "$UV" run --frozen --extra video python lab.py "$@"
+fi
+exec "$UV" run --frozen python lab.py "$@"

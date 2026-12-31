@@ -1,0 +1,12 @@
+.bootstrap/
+.cache/
+.venv*/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+runs/
+output/
+.playwright-cli/
+MUJOCO_LOG.TXT
