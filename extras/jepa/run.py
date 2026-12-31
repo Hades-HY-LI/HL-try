@@ -30,6 +30,7 @@ for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLI
 
 FILES = {
     "ours": f.HERE / "policy.py",
+    "descent": f.HERE / "descent.py",
     "reference": f.CACHE / f.REFERENCE,
     **{f"v{i}": f.HERE / f"history/v{i}.py" for i in range(1, 5)},
 }
@@ -174,7 +175,7 @@ def batch(args):
     else:
         if args.seed is None:
             args.seed = secrets.randbits(64)
-        names = ("ours", "reference") if args.compare else ("ours",)
+        names = (args.policy, "reference") if args.compare else (args.policy,)
         args.shifts = [0, args.shift_mm]
         requests = pairs(args.seed, args.trials)
     folder = manifest(names, args)
@@ -200,8 +201,10 @@ def batch(args):
     (folder / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     if args.command == "check" and any(r["failures"] for r in summary):
         raise SystemExit("One or more public replay checks failed. See the logs.")
-    if args.command == "score" and not all(r["meets_99"] for r in summary if r["policy"] == "ours"):
-        raise SystemExit("Our policy missed 99% in at least one group. All trials were saved.")
+    if args.command == "score" and not all(
+        r["meets_99"] for r in summary if r["policy"] == args.policy
+    ):
+        raise SystemExit(f"{args.policy} missed 99% in at least one group. All trials were saved.")
 
 
 def single(args):
@@ -266,6 +269,7 @@ def main():
         else:
             sub.add_argument("--workers", type=int, default=min(os.cpu_count() or 1, 6))
         if command == "score":
+            sub.add_argument("--policy", choices=("ours", "descent"), default="ours")
             sub.add_argument(
                 "--compare", action="store_true", help="Also run the 999-byte reference"
             )
