@@ -1,0 +1,11 @@
+{
+  "seed": 845268,
+  "policy": "original",
+  "diameter_mm": 17.6,
+  "release_cm": 55.3147,
+  "contact_s": 0.285,
+  "floor_s": 0.945,
+  "turns": 0.339341,
+  "passed": false,
+  "reason": "hit floor"
+}

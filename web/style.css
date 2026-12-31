@@ -150,6 +150,10 @@ h1 {
   background: white;
   overflow: hidden;
 }
+td:nth-child(4) {
+  max-width: 220px;
+  white-space: normal;
+}
 .viewer {
   min-width: 0;
 }

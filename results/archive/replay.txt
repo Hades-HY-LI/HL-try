@@ -1,0 +1,22 @@
+6.2 cold.csv.gz pachi 0/512 wins, 0 unresolved
+6.2 cold.csv.gz gnu 0/512 wins, 18 unresolved
+6.2 cold.csv.gz kata 0/512 wins, 0 unresolved
+6.2 endpoint.csv.gz pachi 80/512 wins, 0 unresolved
+6.2 endpoint.csv.gz gnu 81/512 wins, 21 unresolved
+6.2 endpoint.csv.gz kata 3/512 wins, 0 unresolved
+6.3 cold.csv.gz pachi 1/512 wins, 0 unresolved
+6.3 cold.csv.gz gnu 3/512 wins, 61 unresolved
+6.3 cold.csv.gz kata 1/512 wins, 0 unresolved
+6.3 endpoint.csv.gz pachi 384/512 wins, 0 unresolved
+6.3 endpoint.csv.gz gnu 279/512 wins, 7 unresolved
+6.3 endpoint.csv.gz kata 64/512 wins, 0 unresolved
+6.2 Astra Leela Zero #43 2/64 wins, 0 unresolved
+6.2 Astra Leela Zero #57 3/64 wins, 0 unresolved
+6.3 Astra Leela Zero #43 21/64 wins, 0 unresolved
+6.3 Astra Leela Zero #57 10/64 wins, 0 unresolved
+GNU Go 10 Leela Zero #43 47/256 wins, 14 unresolved
+GNU Go 10 Leela Zero #57 6/256 wins, 0 unresolved
+KataGo S65M Leela Zero #43 49/64 wins, 0 unresolved
+KataGo S65M Leela Zero #57 13/64 wins, 0 unresolved
+Pachi 500 Leela Zero #43 47/256 wins, 0 unresolved
+Pachi 500 Leela Zero #57 21/256 wins, 0 unresolved

@@ -79,10 +79,16 @@ function eventButton(id, seconds) {
 function logTrial({ summary, settings }) {
   const tbody = document.querySelector("tbody");
   const row = tbody.insertRow(0);
+  const changes = [];
+  if (settings.height_cm) changes.push(settings.height_cm + " cm");
+  if (settings.mass_g !== 35) changes.push(settings.mass_g + " g");
+  if (settings.gravity_scale !== 1) changes.push(settings.gravity_scale + "× gravity");
+  if (settings.friction_scale !== 1) changes.push(settings.friction_scale + "× friction");
   for (const value of [
     summary.seed,
     settings.diameter_mm + " mm",
     names[settings.policy],
+    changes.join(", ") || "Default",
     summary.turns.toFixed(2),
     summary.reason,
   ]) {

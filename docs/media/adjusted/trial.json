@@ -1,0 +1,11 @@
+{
+  "seed": 845268,
+  "policy": "adjusted",
+  "diameter_mm": 17.6,
+  "release_cm": 55.3147,
+  "contact_s": 0.285,
+  "floor_s": null,
+  "turns": 30.739009,
+  "passed": true,
+  "reason": "pass"
+}

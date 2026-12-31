@@ -1,0 +1,32 @@
+{"seed": 1000, "policy": "height", "diameter_mm": 16, "release_cm": 49.1283, "contact_s": 0.26, "floor_s": 0.55, "turns": 0.017985, "passed": false, "reason": "hit floor"}
+{"seed": 1001, "policy": "height", "diameter_mm": 16, "release_cm": 40.6307, "contact_s": 0.22, "floor_s": null, "turns": 0.129373, "passed": false, "reason": "too few turns"}
+{"seed": 1002, "policy": "height", "diameter_mm": 16, "release_cm": 57.4284, "contact_s": 0.305, "floor_s": null, "turns": 0.181006, "passed": false, "reason": "too few turns"}
+{"seed": 1003, "policy": "height", "diameter_mm": 16, "release_cm": 49.8404, "contact_s": 0.26, "floor_s": 0.965, "turns": 0.02917, "passed": false, "reason": "hit floor"}
+{"seed": 1004, "policy": "height", "diameter_mm": 16, "release_cm": 39.1543, "contact_s": 0.235, "floor_s": 14.32, "turns": 0.005561, "passed": false, "reason": "hit floor"}
+{"seed": 1005, "policy": "height", "diameter_mm": 16, "release_cm": 43.6185, "contact_s": 0.24, "floor_s": 0.875, "turns": 0.03372, "passed": false, "reason": "hit floor"}
+{"seed": 1006, "policy": "height", "diameter_mm": 16, "release_cm": 43.9349, "contact_s": 0.24, "floor_s": null, "turns": 30.693912, "passed": true, "reason": "pass"}
+{"seed": 1007, "policy": "height", "diameter_mm": 16, "release_cm": 54.2879, "contact_s": 0.28, "floor_s": 2.82, "turns": 0.083549, "passed": false, "reason": "hit floor"}
+{"seed": 1008, "policy": "height", "diameter_mm": 16, "release_cm": 41.523, "contact_s": 0.23, "floor_s": 0.805, "turns": 0.092066, "passed": false, "reason": "hit floor"}
+{"seed": 1009, "policy": "height", "diameter_mm": 16, "release_cm": 36.4955, "contact_s": 0.2, "floor_s": 0.43, "turns": 0.054967, "passed": false, "reason": "hit floor"}
+{"seed": 1010, "policy": "height", "diameter_mm": 16, "release_cm": 62.5303, "contact_s": 0.31, "floor_s": 29.33, "turns": 0.207099, "passed": false, "reason": "hit floor"}
+{"seed": 1011, "policy": "height", "diameter_mm": 16, "release_cm": 41.378, "contact_s": 0.23, "floor_s": 1.015, "turns": 0.04069, "passed": false, "reason": "hit floor"}
+{"seed": 1012, "policy": "height", "diameter_mm": 16, "release_cm": 42.1531, "contact_s": 0.23, "floor_s": 0.63, "turns": 0.138822, "passed": false, "reason": "hit floor"}
+{"seed": 1013, "policy": "height", "diameter_mm": 16, "release_cm": 55.1798, "contact_s": 0.285, "floor_s": null, "turns": 0.164744, "passed": false, "reason": "too few turns"}
+{"seed": 1014, "policy": "height", "diameter_mm": 16, "release_cm": 61.9389, "contact_s": 0.31, "floor_s": null, "turns": 0.27804, "passed": false, "reason": "too few turns"}
+{"seed": 1015, "policy": "height", "diameter_mm": 16, "release_cm": 54.2392, "contact_s": 0.28, "floor_s": 6.21, "turns": 0.000998, "passed": false, "reason": "hit floor"}
+{"seed": 1016, "policy": "height", "diameter_mm": 16, "release_cm": 45.6087, "contact_s": 0.25, "floor_s": 0.54, "turns": 0.011413, "passed": false, "reason": "hit floor"}
+{"seed": 1017, "policy": "height", "diameter_mm": 16, "release_cm": 64.1774, "contact_s": 0.315, "floor_s": null, "turns": 30.593207, "passed": true, "reason": "pass"}
+{"seed": 1018, "policy": "height", "diameter_mm": 16, "release_cm": 61.1454, "contact_s": 0.305, "floor_s": 0.52, "turns": 0.074785, "passed": false, "reason": "hit floor"}
+{"seed": 1019, "policy": "height", "diameter_mm": 16, "release_cm": 49.0065, "contact_s": 0.255, "floor_s": 0.545, "turns": 0.108936, "passed": false, "reason": "hit floor"}
+{"seed": 1020, "policy": "height", "diameter_mm": 16, "release_cm": 37.2708, "contact_s": 0.21, "floor_s": null, "turns": 30.721601, "passed": true, "reason": "pass"}
+{"seed": 1021, "policy": "height", "diameter_mm": 16, "release_cm": 64.7439, "contact_s": 0.315, "floor_s": 0.59, "turns": 0.202438, "passed": false, "reason": "hit floor"}
+{"seed": 1022, "policy": "height", "diameter_mm": 16, "release_cm": 52.6944, "contact_s": 0.28, "floor_s": 1.84, "turns": 0.049813, "passed": false, "reason": "hit floor"}
+{"seed": 1023, "policy": "height", "diameter_mm": 16, "release_cm": 62.2881, "contact_s": 0.305, "floor_s": 0.82, "turns": 0.090624, "passed": false, "reason": "hit floor"}
+{"seed": 1024, "policy": "height", "diameter_mm": 16, "release_cm": 46.1094, "contact_s": 0.265, "floor_s": null, "turns": 0.185727, "passed": false, "reason": "too few turns"}
+{"seed": 1025, "policy": "height", "diameter_mm": 16, "release_cm": 39.8643, "contact_s": 0.225, "floor_s": null, "turns": 30.75431, "passed": true, "reason": "pass"}
+{"seed": 1026, "policy": "height", "diameter_mm": 16, "release_cm": 40.8371, "contact_s": 0.23, "floor_s": 1.24, "turns": 0.095001, "passed": false, "reason": "hit floor"}
+{"seed": 1027, "policy": "height", "diameter_mm": 16, "release_cm": 51.9549, "contact_s": 0.27, "floor_s": 0.55, "turns": 0.356572, "passed": false, "reason": "hit floor"}
+{"seed": 1028, "policy": "height", "diameter_mm": 16, "release_cm": 55.2594, "contact_s": 0.285, "floor_s": null, "turns": 30.706408, "passed": true, "reason": "pass"}
+{"seed": 1029, "policy": "height", "diameter_mm": 16, "release_cm": 36.4759, "contact_s": 0.205, "floor_s": 0.855, "turns": 0.004746, "passed": false, "reason": "hit floor"}
+{"seed": 1030, "policy": "height", "diameter_mm": 16, "release_cm": 59.3846, "contact_s": 0.305, "floor_s": 1.53, "turns": 0.033136, "passed": false, "reason": "hit floor"}
+{"seed": 1031, "policy": "height", "diameter_mm": 16, "release_cm": 54.8646, "contact_s": 0.28, "floor_s": 0.515, "turns": 0.056897, "passed": false, "reason": "hit floor"}
