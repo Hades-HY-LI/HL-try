@@ -1,0 +1,237 @@
+[
+  {
+    "policy": "v1",
+    "task": "letters",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 0,
+    "failures": {
+      "error": 8
+    },
+    "meets_99": false
+  },
+  {
+    "policy": "v1",
+    "task": "push",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 0,
+    "failures": {
+      "error": 8
+    },
+    "meets_99": false
+  },
+  {
+    "policy": "v1",
+    "task": "cube",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v1",
+    "task": "marker",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v1",
+    "task": "bud",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 0,
+    "failures": {
+      "lid": 8
+    },
+    "meets_99": false
+  },
+  {
+    "policy": "v2",
+    "task": "letters",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v2",
+    "task": "push",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 0,
+    "failures": {
+      "pose": 8
+    },
+    "meets_99": false
+  },
+  {
+    "policy": "v2",
+    "task": "cube",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v2",
+    "task": "marker",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v2",
+    "task": "bud",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v3",
+    "task": "letters",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v3",
+    "task": "push",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v3",
+    "task": "cube",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v3",
+    "task": "marker",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v3",
+    "task": "bud",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v4",
+    "task": "letters",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v4",
+    "task": "push",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v4",
+    "task": "cube",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 7,
+    "failures": {
+      "error": 1
+    },
+    "meets_99": false
+  },
+  {
+    "policy": "v4",
+    "task": "marker",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "v4",
+    "task": "bud",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "letters",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "push",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "cube",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "marker",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "bud",
+    "shift_mm": 0,
+    "trials": 8,
+    "passed": 8,
+    "failures": {},
+    "meets_99": true
+  }
+]

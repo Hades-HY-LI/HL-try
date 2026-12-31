@@ -1,6 +1,6 @@
 # HL Try · Teach a simulated hand to spin a pen
 
-[中文入门](docs/zh.md) · [First experiment](docs/lesson.md) · [Settings](settings.toml) · [Results](results/README.md) · [Contribute](CONTRIBUTING.md)
+[中文入门](docs/zh.md) · [First experiment](docs/lesson.md) · [JEPA in 697 bytes](extras/jepa/) · [Settings](settings.toml) · [Results](results/README.md) · [Contribute](CONTRIBUTING.md)
 
 A pen drops toward a robotic hand. The hand gets **one look**. Can a short Python program catch the pen and keep it spinning for a minute?
 
@@ -68,6 +68,12 @@ The pen benchmark uses **Python 3.12, NumPy 2.2.6 and MuJoCo 3.15.0** on CPU. Th
 | 17.6 mm | Adjusted | 118/128 · 92.2% | 923/1,024 · 90.1% |
 
 The adjusted grip rescued 10 starts and lost 5 previously successful starts. All 384 replay outcomes and displayed turn counts matched the original CPU scorer on this machine. [Read the complete records, including failures](results/README.md). New scored command-line runs go to `runs/`. The browser is for exploration.
+
+## Five JEPA simulations in 697 bytes
+
+Can a gripper still spell **JEPA** if someone pushes J mid-reach? [Watch the correction](extras/jepa/media/push.gif) or [run all five tasks](extras/jepa/README.md) with `./lab jepa demo --task all`. This optional lab also needs Node.js 22.18 or newer. It uses a separate Python environment.
+
+Our 697-byte decision program and the 999-byte reference each passed 10,000/10,000 trials in a public MuJoCo reconstruction. Each task included 1,000 new starts and 1,000 paired starts with extra position shifts. The gripper uses a height scan and distinguishes tiles by size. [See what failed during development](extras/jepa/lesson.md) · [Check the results](extras/jepa/results/)
 
 ## More from the article
 

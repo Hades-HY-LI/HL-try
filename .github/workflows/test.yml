@@ -18,4 +18,5 @@ jobs:
       - run: ./lab reproduce --trials 1
       - run: node --check web/app.js && node --check web/hand.js
       - run: ./lab jepa check --workers 2
+      - run: ./lab jepa audit
       - run: ./lab jepa score --trials 2 --seed 9 --workers 2 --compare

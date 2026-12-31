@@ -1,0 +1,182 @@
+[
+  {
+    "policy": "ours",
+    "task": "letters",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "letters",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "push",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "push",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "cube",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "cube",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "marker",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "marker",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "bud",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "ours",
+    "task": "bud",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "reference",
+    "task": "letters",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "reference",
+    "task": "letters",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "reference",
+    "task": "push",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "reference",
+    "task": "push",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "reference",
+    "task": "cube",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "reference",
+    "task": "cube",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "reference",
+    "task": "marker",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "reference",
+    "task": "marker",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "reference",
+    "task": "bud",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "reference",
+    "task": "bud",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  }
+]
