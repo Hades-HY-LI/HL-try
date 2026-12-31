@@ -7,3 +7,4 @@
 - Run `./lab test` and `./lab reproduce --trials 1` before submitting changes. For physics changes, compare the instrumented simulator with upstream on the same computer. `./lab crosscheck` also compares against archived Mac scores. Record discrepancies.
 - `runs/` is scratch output. Keep all failures when promoting a complete run to `results/`. Document the exact commit, configuration and seeds. Keep the 11 EnvPool tasks in `extras/mujoco/` and its isolated environment.
 - Label all rendered examples as simulations. Do not infer physical-robot performance from a simulator.
+- Keep the optional JEPA lab in `extras/jepa/`. `./lab jepa check` compares the two programs on 40 public layouts. Keep all decisions inside the counted `policy.py`, preserve the shared upstream helpers and judge, and freeze the Git revision before drawing evaluation seeds. See `extras/jepa/protocol.md`.

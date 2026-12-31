@@ -15,6 +15,10 @@ else
     echo 'Please install uv from https://docs.astral.sh/uv/getting-started/installation/ and run ./lab again.' >&2
     exit 1
 fi
+if [ "${1:-}" = jepa ]; then
+    shift
+    exec "$UV" run --python 3.12 extras/jepa/run.py "$@"
+fi
 if [ "${1:-}" = benchmarks ]; then
     shift
     exec "$UV" run --python 3.12 extras/mujoco/run.py "$@"
