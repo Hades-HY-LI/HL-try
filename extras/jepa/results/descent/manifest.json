@@ -1,0 +1,45 @@
+{
+  "utc": "2026-12-31T20:10:22.780125+00:00",
+  "command": "score",
+  "commit": "8bd7910ed90b3ff4c0419bc4ba5dab2bc1a777fe",
+  "git_status": "",
+  "fixture": "cheng-contact-1",
+  "upstream": "LV-Robotics-Lab/awesome-heuristic-learning@a0ea35d2f5fbd01f08cec4f05432681a5c0fe1fc",
+  "sha256": {
+    "tools/code2jepa/cheng-native.py": "0bdf643ab44059b9a19c9597f1625d9a9744014d880deee3cc2fef15eaf34495",
+    "docs/lab/cheng/play.py.txt": "f34274748530ef92f6d8e7abdb5f6574bacd31a051ed377b9242795296385972",
+    "docs/lab/code2jepa/fixture.js": "76942b394678a15809ff5032137234399c0f9fc1fe23c819b62b961284df9e72",
+    "docs/lab/code2jepa/cheng-scene.js": "d3003e08b9504d5211a48163a69328ffce5825f738cf68cb0d276ece1629c29f",
+    "docs/lab/code2jepa/cheng-helpers.py": "6c5160ee2bbca8ae92ca038cbf72d3d7247da845d0a66d477caee9c0173b116e"
+  },
+  "programs": {
+    "descent": {
+      "bytes": 709,
+      "sha256": "ce0089c399b5a79d8533a2ea605863f91f8731975493a8252475cc076c27096a"
+    }
+  },
+  "os": "Darwin",
+  "arch": "arm64",
+  "python": "3.12.16",
+  "node": "v25.5.0",
+  "packages": {
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "mujoco": "4.2.0",
+    "scikit-learn": "1.10.0"
+  },
+  "workers": 7,
+  "tasks": [
+    "letters",
+    "push",
+    "cube",
+    "marker",
+    "bud"
+  ],
+  "trials_per_group": 1000,
+  "master_seed": 10654209662134366932,
+  "shift_mm": [
+    0,
+    15
+  ]
+}

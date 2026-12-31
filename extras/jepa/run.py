@@ -217,12 +217,19 @@ def single(args):
     passed = True
     for scene in worlds:
         f.shift(scene, args.shift_mm)
+        if args.push_tick is not None:
+            scene["pushes"][0]["tick"] = args.push_tick
+            print(f"Push at {args.push_tick / 50:.2f} seconds")
         verdict = engine.trial(scene, play, mujoco, args.trace)
         if args.command == "video":
             from render import record
 
             directory = args.out or RUNS / "video"
-            path = directory / f"{scene['task']}-{args.policy}-{args.seed}-{args.shift_mm:g}mm.mp4"
+            suffix = "" if args.push_tick is None else f"-tick{args.push_tick}"
+            path = (
+                directory
+                / f"{scene['task']}-{args.policy}-{args.seed}-{args.shift_mm:g}mm{suffix}.mp4"
+            )
             if record(engine, scene, play, path) != verdict:
                 raise ValueError("Recording changed the verdict")
             print(path)
@@ -265,6 +272,7 @@ def main():
         if command in ("demo", "video"):
             sub.add_argument("--task", choices=(*f.TASKS, "all"), default="letters")
             sub.add_argument("--policy", choices=FILES, default="ours")
+            sub.add_argument("--push-tick", type=int, help="For push only, 29 to 54 ticks at 50 Hz")
             sub.add_argument("--trace", action="store_true", help="Print the full motion trace")
         else:
             sub.add_argument("--workers", type=int, default=min(os.cpu_count() or 1, 6))
@@ -281,6 +289,10 @@ def main():
         args = cli.parse_args(["demo"])
     if args.command in ("demo", "video") and not 0 <= args.seed < 2**32:
         cli.error("Use a layout seed between 0 and 4294967295")
+    if getattr(args, "push_tick", None) is not None and (
+        args.task != "push" or not 29 <= args.push_tick <= 54
+    ):
+        cli.error("Use --push-tick 29 through 54 with --task push")
     if hasattr(args, "shift_mm") and not 0 <= args.shift_mm <= 20:
         cli.error("Shift must be between 0 and 20 mm")
     if args.command == "score" and (not args.shift_mm or not 1 <= args.trials <= 10000):

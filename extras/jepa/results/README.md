@@ -30,7 +30,7 @@ In the 2,000 push trials for each policy, J moved between 10.57 and 11.32 mm. Th
 
 ## Verify the evidence
 
-From the repository root, `./lab jepa audit` checks the archived policy digest and byte count, generated seed order, paired starts, individual shifts, recorded verdicts and summaries. This uses standard Python and does not re-simulate. On a machine with Python 3.12 already available, `python3.12 extras/jepa/audit.py` also works offline. The audit is included in the tutorial release after the freeze.
+From the repository root, `./lab jepa audit` checks the archived policy digests and byte counts, generated seed order, paired starts, individual shifts, randomized push schedules, recorded verdicts and summaries. It also checks that the three random batches cover 11,000 distinct base layouts. This uses standard Python and does not re-simulate. On a machine with Python 3.12 already available, `python3.12 extras/jepa/audit.py` also works offline. The audit is included in the tutorial release after the freeze.
 
 To repeat the physics, use the following command. The seed selects the full batch. For a single replay use a trial's own `seed` with `./lab jepa demo --task push --seed NUMBER --shift-mm 15` and substitute the task and shift from that line.
 
@@ -49,3 +49,14 @@ with gzip.open("extras/jepa/results/lesson/trials.jsonl.gz", "rt") as lines:
         if not row["passed"]:
             print(row["policy"], row["task"], row["seed"], row["reason"])
 ```
+
+## Follow-up on push timing
+
+The [late-push experiment](../late-push.md) introduces a 709-byte program and two different tests. We kept their scores separate from the primary evaluation. The random pushes used the same starts and forces for all three programs. The five-task rerun drew a separate batch for the 709-byte program. [Frozen follow-up source](https://github.com/Hades-HY-LI/HL-try/commit/8bd7910ed90b3ff4c0419bc4ba5dab2bc1a777fe)
+
+| Run | Trials | Records |
+| --- | ---: | --- |
+| Initial timing diagnosis on eight presets, two programs | 96 | [Setup](timing/manifest.json) · [Verdicts](timing/trials.jsonl) |
+| Replay of six force times on eight presets, three programs | 144 | [Setup](delay/manifest.json) · [Counts](delay/summary.json) · [Verdicts](delay/trials.jsonl.gz) |
+| Random positions, directions and times, three programs | 3,000 | [Setup](shove/manifest.json) · [Counts](shove/summary.json) · [Verdicts with failures](shove/trials.jsonl.gz) |
+| Fresh normal and shifted starts for the 709-byte variant | 10,000 | [Setup](descent/manifest.json) · [Counts](descent/summary.json) · [Verdicts](descent/trials.jsonl.gz) |

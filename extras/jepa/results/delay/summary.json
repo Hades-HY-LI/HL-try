@@ -1,0 +1,110 @@
+[
+  {
+    "push_tick": 29,
+    "policy": "ours",
+    "passed": 8,
+    "trials": 8
+  },
+  {
+    "push_tick": 29,
+    "policy": "reference",
+    "passed": 8,
+    "trials": 8
+  },
+  {
+    "push_tick": 29,
+    "policy": "descent",
+    "passed": 8,
+    "trials": 8
+  },
+  {
+    "push_tick": 34,
+    "policy": "ours",
+    "passed": 8,
+    "trials": 8
+  },
+  {
+    "push_tick": 34,
+    "policy": "reference",
+    "passed": 8,
+    "trials": 8
+  },
+  {
+    "push_tick": 34,
+    "policy": "descent",
+    "passed": 8,
+    "trials": 8
+  },
+  {
+    "push_tick": 39,
+    "policy": "ours",
+    "passed": 6,
+    "trials": 8
+  },
+  {
+    "push_tick": 39,
+    "policy": "reference",
+    "passed": 8,
+    "trials": 8
+  },
+  {
+    "push_tick": 39,
+    "policy": "descent",
+    "passed": 8,
+    "trials": 8
+  },
+  {
+    "push_tick": 44,
+    "policy": "ours",
+    "passed": 4,
+    "trials": 8
+  },
+  {
+    "push_tick": 44,
+    "policy": "reference",
+    "passed": 8,
+    "trials": 8
+  },
+  {
+    "push_tick": 44,
+    "policy": "descent",
+    "passed": 8,
+    "trials": 8
+  },
+  {
+    "push_tick": 49,
+    "policy": "ours",
+    "passed": 2,
+    "trials": 8
+  },
+  {
+    "push_tick": 49,
+    "policy": "reference",
+    "passed": 2,
+    "trials": 8
+  },
+  {
+    "push_tick": 49,
+    "policy": "descent",
+    "passed": 8,
+    "trials": 8
+  },
+  {
+    "push_tick": 54,
+    "policy": "ours",
+    "passed": 2,
+    "trials": 8
+  },
+  {
+    "push_tick": 54,
+    "policy": "reference",
+    "passed": 2,
+    "trials": 8
+  },
+  {
+    "push_tick": 54,
+    "policy": "descent",
+    "passed": 8,
+    "trials": 8
+  }
+]

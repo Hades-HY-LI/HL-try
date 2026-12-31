@@ -1,0 +1,20 @@
+[
+  {
+    "push_tick": "random",
+    "policy": "ours",
+    "passed": 695,
+    "trials": 1000
+  },
+  {
+    "push_tick": "random",
+    "policy": "reference",
+    "passed": 825,
+    "trials": 1000
+  },
+  {
+    "push_tick": "random",
+    "policy": "descent",
+    "passed": 1000,
+    "trials": 1000
+  }
+]

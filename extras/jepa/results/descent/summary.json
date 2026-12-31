@@ -1,0 +1,92 @@
+[
+  {
+    "policy": "descent",
+    "task": "letters",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "descent",
+    "task": "letters",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "descent",
+    "task": "push",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "descent",
+    "task": "push",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "descent",
+    "task": "cube",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "descent",
+    "task": "cube",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "descent",
+    "task": "marker",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "descent",
+    "task": "marker",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "descent",
+    "task": "bud",
+    "shift_mm": 0,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  },
+  {
+    "policy": "descent",
+    "task": "bud",
+    "shift_mm": 15,
+    "trials": 1000,
+    "passed": 1000,
+    "failures": {},
+    "meets_99": true
+  }
+]

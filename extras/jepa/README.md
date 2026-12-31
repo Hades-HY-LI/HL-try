@@ -10,6 +10,8 @@ A simulated gripper reaches for J. A push moves it **11.3 mm** while the gripper
 
 One [22-line Python program](policy.py) passed **10,000/10,000** simulated trials. The [999-byte reference](https://x.com/cheng_zhenglin/status/2137841881212150237) matched that score on the same starts. Our decision code is 302 bytes smaller (30.2%). The comparison uses LV Robotics Lab’s [public reconstruction](https://github.com/LV-Robotics-Lab/awesome-heuristic-learning/blob/a0ea35d2f5fbd01f08cec4f05432681a5c0fe1fc/tools/code2jepa/CHENG.md). The original simulator and hidden tests were unavailable.
 
+**Which version should I try?** Use the default 697-byte version to study code size. Use [709 bytes](descent.py) for disturbances. In a separate test with 1,000 randomized push times and directions, it recovered 1,000 times. The smaller program recovered 695 times and the reference recovered 825 times. The extra 12 bytes let the gripper keep measuring during descent. [Watch the side-by-side experiment](late-push.md)
+
 ## Try it on a laptop
 
 Install [Node.js 22.18 or newer](https://nodejs.org/) for the scene generator. Also have Git and either Python 3 with pip or [uv](https://docs.astral.sh/uv/getting-started/installation/). On macOS or Linux, open Terminal and run the following. Skip the first two lines if you already have the repository open.
@@ -46,6 +48,7 @@ Each row uses 1,000 new layouts. We ran each layout twice per policy. For the se
 ```sh
 ./lab jepa demo --task push --seed 3 --shift-mm 15 --trace
 ./lab jepa demo --task push --seed 3 --shift-mm 15 --policy reference
+./lab jepa demo --task push --seed 3 --push-tick 54 --policy descent
 ./lab jepa video --task all --seed 3
 ```
 
@@ -54,7 +57,8 @@ Each row uses 1,000 new layouts. We ran each layout twice per policy. For the se
 | `--task` | Choose a row above, or `all`. The default is `letters`. |
 | `--seed` | In a demo, choose one layout from 0 through 4,294,967,295. Layouts 0–7 are the public examples. For `score` the seed generates a whole batch. Omitting it draws a fresh one. |
 | `--shift-mm` | Move each loose object horizontally by this distance in millimeters. Use 0–20 in a demo, or greater than 0 through 20 for a paired score. Defaults are 0 and 15 respectively. |
-| `--policy` | Use `ours` (default), `reference`, or the development versions `v1` through `v4`. Some early versions deliberately preserve bugs. |
+| `--policy` | Use `ours` (697 bytes, default) or `descent` (709 bytes). A demo or video can also use `reference` or `v1` through `v4`. Early versions preserve bugs. |
+| `--push-tick` | With `--task push` in a demo or video, choose when the force begins. Each tick is 20 ms. The default is 29 and the latest is 54. |
 | `--trace` | Print each sensor and motion call alongside simulator state for diagnosis. |
 | `--trials` | Number of base layouts per task for `score`. The default 20 means 200 simulations for one program. |
 | `--compare` | Run the 999-byte reference on the exact same starts. Doubles the trial count. |
@@ -75,6 +79,7 @@ Video is optional and requires local OpenGL. The [recorder](render.py) replays m
 
 - **Audit** verifies the archived records with standard Python, without running physics. **Check** compares both programs on the 40 original layouts. **Lesson** shows every version and its mistakes. A warning on v4’s centered cube is expected.
 - The short score is for practice. The final line repeats the published 20,000 simulations. [Results and provenance](results/) include the exact Git commit and complete logs.
+- Run `./lab jepa timing` to vary the push time on the eight published layouts. Add `--trials 1000` to sample new positions, times and directions. [Follow-up experiment and replication commands](late-push.md)
 - To try your own idea, create a branch, edit [policy.py](policy.py) and test on practice starts. Keep all decisions in this one file. Share the smallest failing example, your change, its byte count and a fresh paired evaluation including all failures. [Contribution guide](../../CONTRIBUTING.md)
 
 ## Credit

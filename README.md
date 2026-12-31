@@ -75,6 +75,8 @@ Can a gripper still spell **JEPA** if someone pushes J mid-reach? [Watch the cor
 
 Our 697-byte decision program and the 999-byte reference each passed 10,000/10,000 trials in a public MuJoCo reconstruction. Each task included 1,000 new starts and 1,000 paired starts with extra position shifts. The gripper uses a height scan and distinguishes tiles by size. [See what failed during development](extras/jepa/lesson.md) · [Check the results](extras/jepa/results/)
 
+**A harder test changed the result.** Randomizing the push time and direction dropped our success rate to 69.5%. An extra 12 bytes let the gripper keep measuring as it descended. The [709-byte version](extras/jepa/descent.py) passed all 1,000 of those same pushes. [Watch the comparison](extras/jepa/late-push.md)
+
 ## More from the article
 
 - **[11 other MuJoCo tasks](extras/mujoco/README.md)** including Ant, Hopper and Walker2d. Start with `./lab benchmarks InvertedPendulum-v5 --episodes 3`. The separate environment downloads about 450 MB. Run `./lab benchmarks all11` for 2,816 trials and `./lab benchmarks compare5` for the five-start HalfCheetah comparison.
